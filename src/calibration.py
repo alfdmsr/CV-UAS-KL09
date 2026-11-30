@@ -1,4 +1,3 @@
-from src.segmentation import clean, seg_otsu
 import cv2
 import numpy as np
 
