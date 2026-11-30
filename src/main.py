@@ -2,7 +2,7 @@ import argparse
 import csv
 import cv2
 from pathlib import Path
-from segmentation import seg_otsu, seg_hsv
+from segmentation import seg_otsu, seg_hsv, clean
 from calibration import find_coin
 from measurement import measure_cube
 
@@ -41,9 +41,9 @@ def main():
             print(f"Gagal membaca: {image_path.name}")
             continue
 
-        mm_per_px, _ = find_coin(image, args.coin_mm)
+        mm_per_px = find_coin(image, args.coin_mm)
 
-        cube_mask = segment_function(image)
+        cube_mask = clean(segment_function(image))
 
         if mm_per_px is None:
             print(f"Koin tidak terdeteksi: {image_path.name}")
@@ -78,7 +78,7 @@ def main():
 
         print(f"{image_path.name}: {length_mm:.2f} x {width_mm:.2f} mm")
 
-    metrics_path = Path("results/metrics.csv")
+    metrics_path = Path(f"results/predictions_{args.seg}.csv")
     metrics_path.parent.mkdir(parents=True, exist_ok=True)
 
     with metrics_path.open("w", newline="", encoding="utf-8") as file:
