@@ -1,3 +1,4 @@
+from segmentation import clean, seg_otsu
 import cv2
 import numpy as np
 
@@ -10,5 +11,5 @@ def find_coin(img, coin_mm):
         circ = 4 * np.pi * a / p**2
         if circ > 0.85:
             (_, _), r = cv2.minEnclosingCircle(c)
-            return coin_mm / (2 * r)      # mm per piksel
+            return coin_mm / (2 * r)      
     return None       

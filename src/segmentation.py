@@ -1,5 +1,4 @@
 import cv2
-import numpy as np
 
 def seg_otsu(img):
     g = cv2.GaussianBlur(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY), (5, 5), 0)
