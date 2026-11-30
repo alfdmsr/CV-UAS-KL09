@@ -1,8 +1,6 @@
 import cv2
 import numpy as np
-
-from segmentation import clean, seg_otsu
-
+from segmentation import clean
 
 def find_coin(img, coin_mm):
     if coin_mm <= 0:

@@ -50,13 +50,20 @@ def main():
 
         mm_per_px, (coin_x, coin_y, coin_radius) = coin_result
         cube_mask = clean(segment_function(image))
+        coin_exclusion_radius = coin_radius + 3
+        cv2.circle(cube_mask, (coin_x, coin_y), coin_exclusion_radius, 0, thickness=-1)
+        mask_dir = Path("results/masks")
+        mask_dir.mkdir(parents=True, exist_ok=True)
+        mask_path = mask_dir / f"{image_path.stem}_{args.seg}_mask.png"
+        
+        cv2.imwrite(str(mask_path), cube_mask)
 
         if mm_per_px is None:
             print(f"Koin tidak terdeteksi: {image_path.name}")
             rows.append([image_path.name, args.seg, "", "", "gagal_kalibrasi"])
             continue
 
-        result = measure_cube(cube_mask, mm_per_px)
+        result = measure_cube(cube_mask, mm_per_px, coin_radius)
 
         if result is None:
             print(f"Kubus tidak terdeteksi: {image_path.name}")
@@ -67,7 +74,7 @@ def main():
 
         annotated = image.copy()
         cv2.circle(annotated, (coin_x, coin_y), coin_radius, (255, 0, 0), 2,)
-        cv2.drawContours(annotated, [box], 0, (0, 255, 0), 2)
+        cv2.polylines(annotated, [box], isClosed=True, color=(0, 255, 0), thickness=2,)
 
         label = f"{length_mm:.1f} x {width_mm:.1f} mm"
         cv2.putText(
@@ -98,7 +105,6 @@ def main():
 
     print(f"Hasil CSV tersimpan di: {metrics_path}")
     print(f"Gambar anotasi tersimpan di: {output_dir}")
-
 
 if __name__ == "__main__":
     main()
