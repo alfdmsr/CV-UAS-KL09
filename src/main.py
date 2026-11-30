@@ -41,8 +41,14 @@ def main():
             print(f"Gagal membaca: {image_path.name}")
             continue
 
-        mm_per_px = find_coin(image, args.coin_mm)
+        coin_result = find_coin(image, args.coin_mm)
 
+        if coin_result is None:
+            print(f"Koin tidak terdeteksi: {image_path.name}")
+            rows.append([image_path.name, args.seg, "", "", "gagal_kalibrasi"])
+            continue
+
+        mm_per_px, (coin_x, coin_y, coin_radius) = coin_result
         cube_mask = clean(segment_function(image))
 
         if mm_per_px is None:
@@ -60,6 +66,7 @@ def main():
         length_mm, width_mm, box = result
 
         annotated = image.copy()
+        cv2.circle(annotated, (coin_x, coin_y), coin_radius, (255, 0, 0), 2,)
         cv2.drawContours(annotated, [box], 0, (0, 255, 0), 2)
 
         label = f"{length_mm:.1f} x {width_mm:.1f} mm"
