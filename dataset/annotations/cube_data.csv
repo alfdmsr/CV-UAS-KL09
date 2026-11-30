@@ -1,0 +1,7 @@
+cube_id,group,length_mm,width_mm,status
+K01,baru,25.0,25.3,ok
+K02,baru,25.0,25.4,ok
+K03,baru,25.0,25.1,ok
+L01,lama,24.5,24.8,ng
+L02,lama,24.5,24.7,ng
+L03,lama,24.5,24.6,ng
