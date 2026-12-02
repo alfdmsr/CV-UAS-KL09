@@ -1,0 +1,26 @@
+=== RINGKASAN EVALUASI PROYEK P04 ===
+Total citra: 30 | Metode: ['otsu', 'hsv'] | Coin: 25.0 mm | Parallax factor: 0.875
+
+1. MAE (mm) dan Error Relatif (%) per Metode & Kategori:
+                 n  mae_raw_mm  mae_corr_mm  rel_err_pct
+metode kategori                                         
+hsv    bayangan  8        3.75         0.57         2.32
+       normal    8        3.58         0.73         2.96
+       redup     8        3.21         0.82         3.35
+       rotasi    6        3.72         0.24         0.95
+otsu   bayangan  8      119.91       101.83       411.50
+       normal    8       11.62         7.53        30.20
+       redup     8       17.31        13.02        52.28
+       rotasi    6       30.69        23.76        96.04
+
+2. MAE (mm) per Metode & Kelompok Kubus:
+               n  mae_raw_mm  mae_corr_mm  rel_err_pct
+metode group                                          
+hsv    baru   15        3.73         0.39         1.55
+       lama   15        3.37         0.84         3.42
+otsu   baru   15       49.93        40.56       162.25
+       lama   15       41.73        34.21       139.63
+
+3. Klasifikasi OK/NG (Precision, Recall, F1, Confusion Matrix):
+  [OTSU] TP=0 FP=0 FN=15 TN=15 | Acc=0.500 Prec=0.000 Rec=0.000 F1=0.000
+  [HSV] TP=7 FP=6 FN=8 TN=9 | Acc=0.533 Prec=0.538 Rec=0.467 F1=0.500

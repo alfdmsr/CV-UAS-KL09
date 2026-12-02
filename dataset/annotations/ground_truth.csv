@@ -1,7 +1,7 @@
-cube_id,group,length_mm,width_mm,status
-K01,baru,25.3,25.0,OK
-K02,baru,25.4,25.0,OK
-K03,baru,25.1,25.0,OK
-L01,lama,24.8,24.5,NG
-L02,lama,24.7,24.5,NG
-L03,lama,24.6,24.5,NG
+cube_id,group,color,length_mm,width_mm,status
+K01,baru,merah,25.0,25.0,OK
+K02,baru,hijau,25.0,25.0,OK
+K03,baru,biru,25.0,25.0,OK
+L01,lama,merah,24.5,24.5,NG
+L02,lama,hijau,24.5,24.5,NG
+L03,lama,biru,24.5,24.5,NG
