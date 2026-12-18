@@ -6,12 +6,12 @@ Sistem inspeksi visual dan pengukuran dimensi permukaan atas kubus berwarna (mer
 
 ## Anggota Kelompok & Pembagian Peran
 
-| Nama — NIM             | Tanggung Jawab                  |
-| :--------------------- | :------------------------------ |
-| [Nama Anggota A — NIM] | Pengumpulan Data & Evaluasi     |
-| [Nama Anggota B — NIM] | Segmentasi & Morfologi          |
-| [Nama Anggota C — NIM] | Kalibrasi Koin & Pengukuran     |
-| [Nama Anggota D — NIM] | Integrasi, Laporan & Video Demo |
+| Nama — NIM                             | Tanggung Jawab                  |
+| :------------------------------------- | :------------------------------ |
+| [Nailah Khoirun Widad — 2401678]       | Pengumpulan Data & Evaluasi     |
+| [Muhammad Alif Dhiyaumasrur — 2400723] | Segmentasi & Morfologi          |
+| [Gian Nafiska Nugraha — 2405087]       | Kalibrasi Koin & Pengukuran     |
+| [Bayu Aji Wahyu Utomo — 2401249]       | Integrasi, Laporan & Video Demo |
 
 ## Fitur & Metode Utama
 
